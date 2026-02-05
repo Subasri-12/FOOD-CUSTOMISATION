@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Custom Food Order App</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f4f4f4;
+    padding: 30px;
+}
+
+.container {
+    background: white;
+    padding: 20px;
+    width: 420px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+}
+
+button {
+    padding: 8px 12px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+#customBox {
+    display: none;
+    margin-top: 10px;
+}
+
+#result {
+    margin-top: 20px;
+    background: #eef;
+    padding: 12px;
+    border-radius: 6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🍔 Smart Food Order</h2>
+
+<label>Customer Name</label><br>
+<input type="text" id="name"><br><br>
+
+<label>Select Food</label><br>
+<select id="food" onchange="showCustomOption()">
+    <option value="">-- Choose Food --</option>
+    <option>Burger</option>
+    <option>Pizza</option>
+    <option>Sandwich</option>
+    <option>Pasta</option>
+</select>
+
+<div id="customChoice" style="display:none;">
+    <p>Do you want customization?</p>
+    <button onclick="enableCustom()">Yes</button>
+    <button onclick="noCustom()">No Customization</button>
+</div>
+
+<div id="customBox">
+    <label>Type your customization</label><br>
+    <textarea id="customText" rows="3" cols="40"></textarea>
+</div>
+
+<button onclick="placeOrder()">Place Order</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function showCustomOption() {
+    if (document.getElementById("food").value !== "") {
+        document.getElementById("customChoice").style.display = "block";
+    }
+}
+
+function enableCustom() {
+    document.getElementById("customBox").style.display = "block";
+}
+
+function noCustom() {
+    document.getElementById("customBox").style.display = "none";
+    document.getElementById("customText").value = "";
+}
+
+function placeOrder() {
+    let name = document.getElementById("name").value;
+    let food = document.getElementById("food").value;
+    let custom = document.getElementById("customText").value;
+
+    if (!name || !food) {
+        alert("Please enter name and select food");
+        return;
+    }
+
+    if (custom === "") {
+        custom = "No customization requested";
+    }
+
+    document.getElementById("result").innerHTML =
+        "<h3>📦 Receiver View</h3>" +
+        "<b>Customer:</b> " + name + "<br>" +
+        "<b>Food:</b> " + food + "<br>" +
+        "<b>Customization:</b> " + custom + "<br><br>" +
+        "✅ Order Received";
+
+}
+
+</script>
+
+</body>
+</html>
